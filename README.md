@@ -1,63 +1,45 @@
 
-import express from "express";
-import cors from "cors";
-import OpenAI from "openai";
+# Caling AI
 
-const app = express();
+### دستیار هوشمند کالینگ | Your AI Assistant
 
-app.use(cors());
-app.use(express.json());
+Caling AI یک دستیار هوشمند با طراحی مدرن و دو‌زبانه است که برای کمک به کاربران در کارهای روزمره ساخته شده است.
 
-app.get("/", (req, res) => {
-  res.send("Caling AI Server is ready!");
-});
+## امکانات
 
-app.post("/api/chat", async (req, res) => {
-  try {
-    const message = req.body.message?.trim();
+- گفت‌وگو با دستیار هوشمند
+- کمک در برنامه‌نویسی
+- ترجمه فارسی و انگلیسی
+- آموزش و یادگیری
+- نویسندگی و تولید متن
+- ایده‌پردازی و طراحی
 
-    if (!message) {
-      return res.status(400).json({
-        reply: "لطفاً یک پیام بنویس."
-      });
-    }
+## فناوری‌ها
 
-    // حالت آزمایشی بدون API
-    if (!process.env.OPENAI_API_KEY) {
-      return res.json({
-        reply:
-          "سلام! من کالینگ هستم. پیام تو را دریافت کردم: «" +
-          message +
-          "»\n\nاین پاسخ در حالت آزمایشی نمایش داده شده است. برای پاسخ هوشمند واقعی باید API فعال شود."
-      });
-    }
+- HTML
+- CSS
+- JavaScript
+- Node.js
+- Express.js
+- OpenAI API
 
-    const client = new OpenAI({
-      apiKey: process.env.OPENAI_API_KEY
-    });
+## اجرای پروژه
 
-    const response = await client.responses.create({
-      model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
-      instructions:
-        "You are Caling AI, a helpful Persian and English assistant.",
-      input: message
-    });
+```bash
+npm install
+npm start
+```
 
-    res.json({
-      reply: response.output_text
-    });
+## نسخه آنلاین
 
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({
-      reply: "در ارتباط با کالینگ مشکلی پیش آمد."
-    });
-  }
-});
+🌐 https://abolcall.github.io/caling-ai/
 
-const PORT = process.env.PORT || 3000;
+## سرور
 
-app.listen(PORT, () => {
-  console.log("Caling AI is running!");
-});
+https://caling-ai-server.onrender.com
 
+## توسعه‌دهنده
+
+Caling AI Studio
+
+© 2026 Caling AI. All rights reserved.

@@ -4,255 +4,204 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Caling AI</title>
-
+<title>Caling AI | کالینگ</title>
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#080d19;
+ color:#fff;
 }
-
-body {
-  margin: 0;
-  font-family: Tahoma, Arial, sans-serif;
-  background: #080d19;
-  color: white;
+header{
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #1d2b45;
 }
-
-header {
-  padding: 20px;
-  background: #101a2e;
-  border-bottom: 1px solid #20365b;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.logo{font-size:25px;font-weight:bold;color:#48a5ff}
+.logo span{color:white}
+.status{font-size:12px;color:#65d99b}
+main{max-width:850px;margin:35px auto;padding:15px}
+.hero{text-align:center;margin-bottom:30px}
+.hero h1{font-size:32px}
+.hero h1 span{color:#399aff}
+.hero p{color:#aab8cf;line-height:2}
+.tools{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin:25px 0;
 }
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  color: #3993ff;
+.tool{
+ background:#111c30;
+ border:1px solid #263d60;
+ border-radius:13px;
+ padding:17px 8px;
+ text-align:center;
+ color:#dceaff;
 }
-
-.status {
-  color: #55dc9b;
-  font-size: 12px;
+.chat{
+ background:#101a2b;
+ border:1px solid #263d60;
+ border-radius:17px;
+ padding:17px;
 }
-
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 25px 16px;
+#messages{
+ height:310px;
+ overflow-y:auto;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+ margin-bottom:15px;
 }
-
-.welcome {
-  text-align: center;
-  margin: 55px 0 35px;
+.message{
+ padding:12px 15px;
+ border-radius:13px;
+ line-height:1.9;
+ max-width:90%;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
 }
-
-.welcome h1 {
-  font-size: 32px;
-  color: #55a5ff;
+.user{background:#15569b;align-self:flex-start}
+.ai{background:#202d42;align-self:flex-end}
+.input-area{display:flex;gap:8px}
+input{
+ flex:1;
+ min-width:0;
+ padding:15px;
+ border-radius:12px;
+ border:1px solid #304767;
+ background:#080f1d;
+ color:white;
+ outline:none;
 }
-
-.welcome p {
-  color: #aabbd5;
-  line-height: 2;
+button{
+ border:0;
+ border-radius:12px;
+ padding:13px 20px;
+ background:#1685ed;
+ color:white;
+ font-size:15px;
+ cursor:pointer;
 }
-
-.tools {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-bottom: 25px;
-}
-
-.tool {
-  background: #111e34;
-  border: 1px solid #263e64;
-  border-radius: 13px;
-  padding: 18px 12px;
-  text-align: center;
-  color: white;
-}
-
-.tool span {
-  display: block;
-  color: #66aaff;
-  margin-bottom: 9px;
-  font-size: 23px;
-}
-
-#chat {
-  background: #111e34;
-  border: 1px solid #263e64;
-  border-radius: 15px;
-  padding: 15px;
-  min-height: 180px;
-  margin-bottom: 15px;
-}
-
-.message {
-  padding: 13px;
-  margin: 10px 0;
-  border-radius: 12px;
-  line-height: 1.9;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.user {
-  background: #174b86;
-}
-
-.ai {
-  background: #1a2b45;
-}
-
-form {
-  display: flex;
-  gap: 8px;
-}
-
-input {
-  flex: 1;
-  min-width: 0;
-  padding: 15px;
-  background: #111e34;
-  border: 1px solid #31517e;
-  border-radius: 12px;
-  color: white;
-  outline: none;
-}
-
-button {
-  background: #1675e8;
-  border: none;
-  border-radius: 12px;
-  padding: 0 20px;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .5;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #778ba9;
-  font-size: 12px;
+button:disabled{opacity:.5}
+footer{text-align:center;color:#71829c;font-size:12px;padding:25px}
+@media(max-width:550px){
+ .hero h1{font-size:25px}
+ .tools{grid-template-columns:repeat(2,1fr)}
+ .input-area{flex-direction:column}
+ button{width:100%}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">✦ CALING AI</div>
-  <div class="status">● AI Assistant</div>
+ <div class="logo">Caling <span>AI</span></div>
+ <div class="status">● دستیار هوشمند کالینگ</div>
 </header>
 
 <main>
+ <section class="hero">
+  <h1>به <span>Caling AI</span> خوش آمدی</h1>
+  <p>
+   دستیار هوشمند تو برای گفت‌وگو، یادگیری، برنامه‌نویسی،
+   ترجمه و ایده‌پردازی.
+   <br>
+   Your AI assistant for everyday tasks.
+  </p>
+ </section>
 
-  <section class="welcome">
-    <h1>سلام! من کالینگ هستم</h1>
-    <p>
-      دستیار هوشمند شما برای گفت‌وگو،
-      برنامه‌نویسی، ترجمه و تولید محتوا
-    </p>
-  </section>
+ <section class="tools">
+  <div class="tool">💬 گفت‌وگو</div>
+  <div class="tool">🎨 طراحی و تصویر</div>
+  <div class="tool">💻 برنامه‌نویسی</div>
+  <div class="tool">🌐 ترجمه</div>
+  <div class="tool">📚 آموزش</div>
+  <div class="tool">✍️ نویسندگی</div>
+ </section>
 
-  <section class="tools">
-    <div class="tool">
-      <span>✦</span>
-      گفت‌وگوی هوشمند
-    </div>
-    <div class="tool">
-      <span>▧</span>
-      ساخت تصاویر
-    </div>
-    <div class="tool">
-      <span>⌘</span>
-      برنامه‌نویسی
-    </div>
-    <div class="tool">
-      <span>文</span>
-      ترجمه و نوشتن
-    </div>
-  </section>
+ <section class="chat">
+  <div id="messages">
+   <div class="message ai">
+    سلام! من کالینگ هستم. چه کمکی از دستم برمی‌آید؟
+   </div>
+  </div>
 
-  <section id="chat">
-    <div class="message ai">
-      سلام! چه کمکی از دستم برمیاد؟
-    </div>
-  </section>
-
-  <form id="form">
-    <input id="prompt"
-      placeholder="پیامت رو بنویس..."
-      autocomplete="off" required>
-    <button id="send" type="submit">ارسال</button>
+  <form id="chatForm" class="input-area">
+   <input id="messageInput"
+    type="text"
+    placeholder="پیامت را بنویس..."
+    autocomplete="off"
+    required>
+   <button id="sendButton" type="submit">ارسال</button>
   </form>
-
+ </section>
 </main>
 
 <footer>
-  CALING AI © 2026
+ Caling AI Studio © 2026
 </footer>
 
 <script>
-const form = document.getElementById("form");
-const input = document.getElementById("prompt");
-const chat = document.getElementById("chat");
-const send = document.getElementById("send");
+const SERVER_URL = "https://caling-ai-server.onrender.com";
 
-form.addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  const message = input.value.trim();
-  if (!message) return;
-
-  addMessage(message, "user");
-  input.value = "";
-  send.disabled = true;
-
-  const loading = addMessage("در حال دریافت پاسخ...", "ai");
-
-  try {
-    const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ message })
-    });
-
-    if (!response.ok) {
-      throw new Error("API_ERROR");
-    }
-
-    const data = await response.json();
-    loading.textContent = data.reply || "پاسخی دریافت نشد.";
-
-  } catch (error) {
-    loading.textContent =
-      "سرور هوش مصنوعی هنوز راه‌اندازی نشده است. پس از اتصال API می‌توانی با من گفت‌وگو کنی.";
-  }
-
-  send.disabled = false;
-  input.focus();
-});
+const form = document.getElementById("chatForm");
+const input = document.getElementById("messageInput");
+const messages = document.getElementById("messages");
+const sendButton = document.getElementById("sendButton");
 
 function addMessage(text, type) {
-  const div = document.createElement("div");
-  div.className = "message " + type;
-  div.textContent = text;
-  chat.appendChild(div);
-  chat.scrollTop = chat.scrollHeight;
-  return div;
+ const div = document.createElement("div");
+ div.className = "message " + type;
+ div.textContent = text;
+ messages.appendChild(div);
+ messages.scrollTop = messages.scrollHeight;
+ return div;
 }
+
+form.addEventListener("submit", async function(event) {
+ event.preventDefault();
+
+ const message = input.value.trim();
+ if (!message) return;
+
+ addMessage(message, "user");
+ input.value = "";
+ sendButton.disabled = true;
+ sendButton.textContent = "در حال ارسال...";
+
+ const loading = addMessage("در حال دریافت پاسخ...", "ai");
+
+ try {
+  const response = await fetch(SERVER_URL + "/api/chat", {
+   method: "POST",
+   headers: {
+    "Content-Type": "application/json"
+   },
+   body: JSON.stringify({ message: message })
+  });
+
+  const data = await response.json();
+
+  loading.textContent = data.reply ||
+   "پاسخی از سرور دریافت نشد.";
+
+  if (!response.ok) {
+   loading.textContent += " (کد خطا: " + response.status + ")";
+  }
+
+ } catch (error) {
+  loading.textContent =
+   "ارتباط با سرور برقرار نشد. لطفاً کمی بعد دوباره امتحان کن.";
+ }
+
+ sendButton.disabled = false;
+ sendButton.textContent = "ارسال";
+ input.focus();
+});
 </script>
 
 </body>
